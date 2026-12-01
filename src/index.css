@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-primary: #1d3557;
+    --navy-hover: #152842;
+    --navy-deep: #131e30;
+    --amber-accent: #d97706;
+    --amber-hover: #b45309;
+    --surface-alt: #f7f8fa;
+    --surface-tint: #eef1f5;
+    --border-base: #dde3ec;
+    --border-soft: #e6ebf2;
+    --ink: #141923;
+    --ink-secondary: #424956;
+    --ink-muted: #6c7584;
+  }
+
+  html {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    color: var(--ink);
+    background-color: #ffffff;
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums-clean {
+  font-variant-numeric: tabular-nums;
+}
+
+.section-rule {
+  border-top: 1px solid #e2e7f0;
+}
+
+.hero-3d-blend {
+  display: block;
+}
+
+/* =====================================================================
+   Тёмная тема (переключается через класс .dark на <html>)
+   ===================================================================== */
+html.dark {
+  color-scheme: dark;
+  scrollbar-color: #334463 #0d131f;
+}
+
+html.dark,
+html.dark body {
+  background-color: #0d131f !important;
+  color: #f1f5f9 !important;
+}
+
+/* Тёмный скроллбар для всей страницы и модальных окон */
+html.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0d131f;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2b3b57;
+  border-radius: 999px;
+  border: 2px solid #0d131f;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3d5278;
+}
+
+html.dark .section-rule {
+  border-top-color: #1f2b40 !important;
+}
+
+/* Базовые поверхности */
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #0d131f !important;
+}
+
+html.dark .bg-\[\#F7F8FA\],
+html.dark .bg-\[\#F7F8FA\]\/80 {
+  background-color: #131c2e !important;
+}
+
+html.dark .bg-\[\#EEF1F5\] {
+  background-color: #1b273e !important;
+}
+
+/* Карточки и модалки */
+html.dark article.bg-white,
+html.dark div.bg-white.rounded-2xl,
+html.dark div.bg-white.border {
+  background-color: #162033 !important;
+}
+
+/* Контрастные тёмные плашки (лицензии, CTA-баннеры, карточка сделки) — не сливаются с фоном! */
+html.dark .bg-\[\#131E30\] {
+  background-color: #1a2842 !important;
+  border: 1px solid #2e4266 !important;
+}
+
+/* Все hover-состояния в тёмной теме (убираем любые белые вспышки при наведении!) */
+html.dark .hover\:bg-\[\#F7F8FA\]:hover,
+html.dark .hover\:bg-\[\#F7F8FA\]\/80:hover,
+html.dark .hover\:bg-\[\#EEF1F5\]:hover {
+  background-color: #1c2942 !important;
+}
+
+html.dark .hover\:bg-\[\#1D3557\]:hover,
+html.dark .group:hover .group-hover\:bg-\[\#1D3557\] {
+  background-color: #d97706 !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+}
+
+html.dark .group:hover .group-hover\:text-\[\#1D3557\],
+html.dark .hover\:text-\[\#1D3557\]:hover {
+  color: #f59e0b !important;
+}
+
+html.dark .hover\:text-\[\#141923\]:hover {
+  color: #ffffff !important;
+}
+
+html.dark .hover\:border-\[\#1D3557\]:hover,
+html.dark .group:hover .group-hover\:border-\[\#1D3557\] {
+  border-color: #d97706 !important;
+}
+
+/* Границы и разделители */
+html.dark .border-\[\#DDE3EC\],
+html.dark .border-\[\#E6EBF2\],
+html.dark .border-\[\#E2E7F0\],
+html.dark .border-\[\#E8ECF2\],
+html.dark .border-\[\#D5DCE6\],
+html.dark .border-\[\#EEF1F5\],
+html.dark .divide-\[\#E6EBF2\] > :not(:last-child),
+html.dark .divide-\[\#DDE3EC\] > :not(:last-child) {
+  border-color: #25344f !important;
+}
+
+/* Текстовая иерархия */
+html.dark .text-\[\#141923\] {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-\[\#1D3557\] {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-\[\#424956\] {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-\[\#6C7584\] {
+  color: #94a3b8 !important;
+}
+
+/* Акцентные кнопки */
+html.dark .bg-\[\#1D3557\] {
+  background-color: #d97706 !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-\[\#1D3557\]:hover,
+html.dark .hover\:bg-\[\#152842\]:hover {
+  background-color: #b45309 !important;
+}
+
+html.dark .border-\[\#1D3557\] {
+  border-color: #d97706 !important;
+}
+
+/* Формы и селекты */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0f1726 !important;
+  color: #f1f5f9 !important;
+  border-color: #2c3d5c !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Подвал */
+html.dark footer {
+  background-color: #080d16 !important;
+  border: none !important;
+  border-top: 1px solid #1f2b40 !important;
+}
